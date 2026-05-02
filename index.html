@@ -1,0 +1,1169 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5">
+<meta name="theme-color" content="#C73E1D">
+<title>Гастро-меню · Велико Търново · обяд за Алиса</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  :root {
+    --tomato: #C73E1D;
+    --tomato-deep: #8B2914;
+    --paprika: #E27D43;
+    --honey: #F4A847;
+    --honey-deep: #B8762D;
+    --cream: #FFF7E8;
+    --paper: #FAF1DD;
+    --paper-deep: #F0E2C0;
+    --basil: #7B9E7E;
+    --basil-deep: #4F6B53;
+    --char: #3E1E0F;
+    --grill: #6B3410;
+    --soft: rgba(62, 30, 15, 0.12);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+    background:
+      radial-gradient(ellipse at top, rgba(244, 168, 71, 0.18), transparent 60%),
+      radial-gradient(ellipse at bottom, rgba(199, 62, 29, 0.10), transparent 60%),
+      linear-gradient(180deg, #FFF7E8 0%, #FAF1DD 50%, #F0E2C0 100%);
+    background-attachment: fixed;
+    color: var(--char);
+    min-height: 100vh;
+    line-height: 1.6;
+    overflow-x: hidden;
+  }
+
+  /* Хунгер-метър */
+  .hunger-bar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 4px;
+    background: rgba(199, 62, 29, 0.15);
+    z-index: 100;
+  }
+  .hunger-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--honey), var(--paprika), var(--tomato));
+    transition: width 0.15s ease;
+    box-shadow: 0 0 8px rgba(199, 62, 29, 0.5);
+  }
+  .hunger-label {
+    position: fixed;
+    top: 10px;
+    right: 12px;
+    background: var(--tomato);
+    color: var(--cream);
+    padding: 5px 11px;
+    border-radius: 14px;
+    font-size: 11px;
+    letter-spacing: 1px;
+    z-index: 100;
+    box-shadow: 0 3px 10px rgba(199, 62, 29, 0.3);
+    font-weight: bold;
+  }
+
+  .container {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 0 18px;
+    position: relative;
+  }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 56px 18px 36px;
+  }
+
+  .hero-eyebrow {
+    font-size: 12px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--tomato);
+    font-weight: bold;
+    margin-bottom: 12px;
+    opacity: 0.85;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 10vw, 56px);
+    line-height: 1;
+    color: var(--tomato-deep);
+    font-weight: normal;
+    margin-bottom: 14px;
+    letter-spacing: -1px;
+    text-shadow: 2px 2px 0 rgba(244, 168, 71, 0.35);
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--paprika);
+  }
+
+  .hero-tagline {
+    font-size: 16px;
+    color: var(--char);
+    opacity: 0.8;
+    font-style: italic;
+    max-width: 460px;
+    margin: 0 auto 24px;
+  }
+
+  .table-svg {
+    width: 100%;
+    max-width: 520px;
+    margin: 18px auto 0;
+    display: block;
+    filter: drop-shadow(0 8px 18px rgba(62, 30, 15, 0.18));
+  }
+
+  /* Предупреждение */
+  .warning {
+    background: linear-gradient(135deg, var(--tomato), var(--paprika));
+    color: var(--cream);
+    border-radius: 16px;
+    padding: 22px 22px 20px;
+    margin: 30px auto 30px;
+    box-shadow: 0 10px 28px rgba(199, 62, 29, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .warning::before {
+    content: '⚠️';
+    position: absolute;
+    font-size: 100px;
+    opacity: 0.10;
+    top: -20px;
+    right: -10px;
+    transform: rotate(15deg);
+  }
+
+  .warning-title {
+    font-size: 13px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    font-weight: bold;
+    text-align: center;
+    position: relative;
+  }
+
+  .warning h2 {
+    color: var(--cream) !important;
+    text-align: center !important;
+    font-size: 22px !important;
+    margin-bottom: 14px !important;
+    position: relative;
+  }
+
+  .warning ul {
+    list-style: none;
+    padding: 0;
+    position: relative;
+  }
+
+  .warning li {
+    padding: 7px 0 7px 28px;
+    position: relative;
+    font-size: 15px;
+    line-height: 1.45;
+    border-bottom: 1px dashed rgba(255, 247, 232, 0.25);
+  }
+
+  .warning li:last-child { border-bottom: none; }
+
+  .warning li::before {
+    content: '☑';
+    position: absolute;
+    left: 0;
+    top: 7px;
+    color: var(--honey);
+    font-size: 18px;
+  }
+
+  .warning-foot {
+    margin-top: 14px;
+    text-align: center;
+    font-size: 12px;
+    font-style: italic;
+    opacity: 0.85;
+    position: relative;
+  }
+
+  /* Лента за Алиса */
+  .alisa-card {
+    background: var(--paper);
+    border: 2px dashed var(--tomato);
+    padding: 18px 30px;
+    border-radius: 14px;
+    text-align: center;
+    margin: 0 auto 26px;
+    position: relative;
+  }
+
+  .alisa-card::before, .alisa-card::after {
+    content: '★';
+    position: absolute;
+    font-size: 18px;
+    color: var(--honey-deep);
+    top: 50%;
+    transform: translateY(-50%);
+  }
+  .alisa-card::before { left: 12px; }
+  .alisa-card::after { right: 12px; }
+
+  .alisa-eyebrow {
+    font-size: 10px;
+    letter-spacing: 4px;
+    text-transform: uppercase;
+    color: var(--tomato);
+    font-weight: bold;
+    margin-bottom: 4px;
+  }
+
+  .alisa-text {
+    font-size: 15px;
+    color: var(--char);
+    font-style: italic;
+    line-height: 1.5;
+  }
+
+  /* Меню навигация */
+  .menu-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin: 0 auto 36px;
+  }
+
+  .menu-tab {
+    background: var(--paper);
+    border: 1.5px solid var(--paper-deep);
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    text-decoration: none;
+    color: var(--tomato-deep);
+    font-size: 13px;
+    font-weight: bold;
+    transition: all 0.2s;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    cursor: pointer;
+  }
+
+  .menu-tab:active {
+    background: var(--tomato);
+    color: var(--cream);
+    transform: scale(0.96);
+  }
+
+  .menu-tab .tab-icon { font-size: 22px; }
+
+  /* Sections */
+  section { padding: 32px 0; position: relative; }
+
+  .section-num {
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    color: var(--paprika);
+    font-weight: bold;
+    margin-bottom: 6px;
+  }
+
+  h2 {
+    font-size: clamp(28px, 7.5vw, 38px);
+    color: var(--tomato-deep);
+    text-align: center;
+    margin-bottom: 8px;
+    font-weight: normal;
+    line-height: 1.15;
+    letter-spacing: -0.5px;
+  }
+
+  h2 em {
+    color: var(--paprika);
+    font-style: italic;
+  }
+
+  .section-sub {
+    text-align: center;
+    font-style: italic;
+    color: var(--grill);
+    opacity: 0.75;
+    font-size: 14px;
+    margin-bottom: 22px;
+    max-width: 420px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .ornament {
+    text-align: center;
+    margin: 24px auto;
+    color: var(--honey-deep);
+    font-size: 14px;
+    letter-spacing: 8px;
+    user-select: none;
+    opacity: 0.7;
+  }
+  .ornament::before { content: '· ✦ ·'; }
+
+  /* Dish Card */
+  .dish {
+    background: var(--cream);
+    border-radius: 16px;
+    padding: 20px 20px 22px;
+    margin-bottom: 16px;
+    box-shadow: 0 5px 16px var(--soft);
+    border: 1px solid rgba(244, 168, 71, 0.3);
+    position: relative;
+  }
+
+  .dish-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 14px;
+    margin-bottom: 6px;
+    flex-wrap: wrap;
+  }
+
+  .dish-name {
+    font-size: 21px;
+    color: var(--tomato-deep);
+    font-weight: normal;
+    flex: 1;
+    line-height: 1.2;
+  }
+
+  .dish-name em {
+    font-style: italic;
+    color: var(--paprika);
+    font-size: 14px;
+    margin-left: 6px;
+    opacity: 0.85;
+  }
+
+  .dish-stars {
+    color: var(--honey-deep);
+    font-size: 13px;
+    letter-spacing: 1px;
+    flex-shrink: 0;
+  }
+
+  .dish-desc {
+    font-size: 14.5px;
+    line-height: 1.6;
+    color: var(--grill);
+  }
+
+  .dish-desc strong {
+    color: var(--tomato);
+    font-weight: bold;
+  }
+
+  .dish-tip {
+    margin-top: 10px;
+    padding: 8px 12px;
+    background: rgba(244, 168, 71, 0.18);
+    border-left: 3px solid var(--honey);
+    border-radius: 6px;
+    font-size: 13px;
+    color: var(--grill);
+    font-style: italic;
+  }
+
+  .dish-tip strong {
+    font-style: normal;
+    color: var(--tomato);
+  }
+
+  /* Аперитив */
+  .aperitif {
+    background: linear-gradient(135deg, rgba(244, 168, 71, 0.95), rgba(226, 125, 67, 0.95));
+    color: var(--char);
+    padding: 22px 22px 20px;
+    border-radius: 16px;
+    margin-bottom: 18px;
+    text-align: center;
+    box-shadow: 0 6px 18px rgba(244, 168, 71, 0.35);
+  }
+
+  .aperitif-emoji { font-size: 32px; margin-bottom: 8px; }
+
+  .aperitif-title {
+    font-size: 24px;
+    color: var(--tomato-deep);
+    margin-bottom: 6px;
+  }
+
+  .aperitif-desc {
+    font-size: 14.5px;
+    line-height: 1.55;
+    max-width: 460px;
+    margin: 0 auto;
+  }
+
+  /* Хляб бележка */
+  .bread-note {
+    background: var(--paper-deep);
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin: 22px 0;
+    text-align: center;
+    border: 1px dashed var(--honey-deep);
+  }
+
+  .bread-emoji {
+    font-size: 36px;
+    margin-bottom: 6px;
+    display: block;
+  }
+
+  .bread-title {
+    font-size: 18px;
+    color: var(--tomato-deep);
+    margin-bottom: 6px;
+  }
+
+  .bread-text {
+    font-size: 14px;
+    line-height: 1.5;
+    color: var(--grill);
+    font-style: italic;
+  }
+
+  /* Ресторанти */
+  .resto {
+    background: var(--cream);
+    border-radius: 14px;
+    padding: 18px 18px 20px;
+    margin-bottom: 14px;
+    border-left: 5px solid var(--basil);
+    box-shadow: 0 4px 12px var(--soft);
+  }
+
+  .resto-rank {
+    display: inline-block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    background: var(--basil);
+    color: var(--cream);
+    padding: 3px 10px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    font-weight: bold;
+  }
+
+  .resto-name {
+    font-size: 20px;
+    color: var(--tomato-deep);
+    margin-bottom: 4px;
+    line-height: 1.2;
+  }
+
+  .resto-name em {
+    font-size: 14px;
+    color: var(--paprika);
+    font-style: italic;
+    margin-left: 4px;
+    opacity: 0.85;
+  }
+
+  .resto-meta {
+    font-size: 12px;
+    color: var(--basil-deep);
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+  }
+
+  .resto-desc {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--grill);
+  }
+
+  .resto-desc strong { color: var(--tomato); }
+
+  /* Симптоми */
+  .symptoms {
+    background: rgba(123, 158, 126, 0.12);
+    border: 2px dashed var(--basil);
+    border-radius: 14px;
+    padding: 22px 20px;
+    margin: 30px 0;
+  }
+
+  .symptoms-title {
+    text-align: center;
+    color: var(--basil-deep);
+    font-size: 19px;
+    margin-bottom: 14px;
+    font-weight: bold;
+  }
+
+  .symptoms-list { list-style: none; padding: 0; }
+
+  .symptoms-list li {
+    padding: 10px 0 10px 32px;
+    position: relative;
+    font-size: 14.5px;
+    line-height: 1.5;
+    border-bottom: 1px dashed rgba(79, 107, 83, 0.2);
+  }
+
+  .symptoms-list li:last-child { border-bottom: none; }
+
+  .symptoms-list li::before {
+    content: '🍴';
+    position: absolute;
+    left: 4px;
+    top: 10px;
+    font-size: 14px;
+  }
+
+  /* Финална благословия */
+  .blessing {
+    background: linear-gradient(135deg, var(--tomato) 0%, var(--paprika) 50%, var(--honey) 100%);
+    color: var(--cream);
+    border-radius: 18px;
+    padding: 32px 24px;
+    margin: 36px auto 30px;
+    text-align: center;
+    box-shadow: 0 10px 28px rgba(199, 62, 29, 0.3);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .blessing::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 30% 30%, rgba(255,255,255,0.18), transparent 60%);
+    pointer-events: none;
+  }
+
+  .blessing-eyebrow {
+    font-size: 11px;
+    letter-spacing: 5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    opacity: 0.9;
+    font-weight: bold;
+    position: relative;
+  }
+
+  .blessing-heart {
+    font-size: 40px;
+    margin-bottom: 14px;
+    display: inline-block;
+    animation: pulse 2.5s ease-in-out infinite;
+    position: relative;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.18); }
+    40% { transform: scale(1); }
+    60% { transform: scale(1.1); }
+  }
+
+  .blessing-title {
+    font-size: 26px;
+    margin-bottom: 14px;
+    line-height: 1.2;
+    font-weight: normal;
+    position: relative;
+    color: var(--cream);
+  }
+
+  .blessing-title em {
+    font-style: italic;
+    text-shadow: 1px 1px 0 var(--tomato-deep);
+  }
+
+  .blessing-text {
+    font-size: 15.5px;
+    line-height: 1.65;
+    max-width: 480px;
+    margin: 0 auto;
+    font-style: italic;
+    position: relative;
+  }
+
+  .blessing-text strong {
+    font-style: normal;
+    color: var(--paper);
+    font-weight: bold;
+    text-decoration: underline;
+    text-decoration-color: var(--cream);
+    text-underline-offset: 4px;
+  }
+
+  .order-btn {
+    display: block;
+    margin: 22px auto 0;
+    background: var(--cream);
+    color: var(--tomato);
+    border: none;
+    padding: 14px 32px;
+    font-family: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.2s;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    letter-spacing: 1px;
+  }
+
+  .order-btn:active {
+    transform: scale(0.96);
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+  }
+
+  .order-msg {
+    margin-top: 14px;
+    font-size: 14px;
+    font-style: italic;
+    min-height: 22px;
+    color: var(--cream);
+    position: relative;
+    text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+    transition: opacity 0.3s;
+  }
+
+  /* Финал */
+  .footer-note {
+    text-align: center;
+    padding: 30px 16px 50px;
+    font-size: 13px;
+    font-style: italic;
+    color: var(--grill);
+    opacity: 0.7;
+    line-height: 1.7;
+  }
+
+  /* Reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+  .reveal.in {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  @media (max-width: 380px) {
+    .menu-nav { grid-template-columns: 1fr 1fr; }
+    .menu-tab { font-size: 12px; padding: 10px 6px; }
+  }
+
+  @media (min-width: 600px) {
+    .menu-nav { grid-template-columns: repeat(6, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="hunger-bar"><div class="hunger-fill" id="hungerFill"></div></div>
+<div class="hunger-label" id="hungerLabel">🍽️ глад: 0%</div>
+
+<header class="hero">
+  <div class="container">
+    <div class="hero-eyebrow">Велико Търново · Гастро-меню</div>
+    <h1>Обяд по <em>търновски</em></h1>
+    <p class="hero-tagline">Кратко ръководство за това какво да си поръчаш, кога да си облечеш по-широки панталони и как да се влюбиш в българската кухня за около 47 минути.</p>
+
+    <svg class="table-svg" viewBox="0 0 500 220" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="tableGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#6B3410"/>
+          <stop offset="100%" stop-color="#3E1E0F"/>
+        </linearGradient>
+        <radialGradient id="plateGrad" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#FFFFFF"/>
+          <stop offset="100%" stop-color="#FAF1DD"/>
+        </radialGradient>
+        <radialGradient id="soupGrad" cx="50%" cy="40%">
+          <stop offset="0%" stop-color="#F4A847"/>
+          <stop offset="100%" stop-color="#B8762D"/>
+        </radialGradient>
+      </defs>
+
+      <rect x="0" y="160" width="500" height="60" fill="url(#tableGrad)"/>
+      <rect x="0" y="158" width="500" height="4" fill="#8B4513" opacity="0.6"/>
+      <path d="M30,162 L470,162 L450,210 L50,210 Z" fill="#FAF1DD" opacity="0.85"/>
+      <path d="M30,162 L470,162 L466,170 L34,170 Z" fill="#F0E2C0"/>
+
+      <ellipse cx="250" cy="150" rx="85" ry="20" fill="url(#plateGrad)" stroke="#E27D43" stroke-width="2"/>
+      <ellipse cx="250" cy="148" rx="65" ry="14" fill="#FAF1DD"/>
+      <ellipse cx="225" cy="148" rx="14" ry="7" fill="#6B3410"/>
+      <ellipse cx="225" cy="146" rx="14" ry="6" fill="#8B4513"/>
+      <ellipse cx="250" cy="148" rx="14" ry="7" fill="#6B3410"/>
+      <ellipse cx="250" cy="146" rx="14" ry="6" fill="#8B4513"/>
+      <ellipse cx="275" cy="148" rx="14" ry="7" fill="#6B3410"/>
+      <ellipse cx="275" cy="146" rx="14" ry="6" fill="#8B4513"/>
+      <circle cx="220" cy="143" r="3" fill="#7B9E7E"/>
+      <circle cx="280" cy="143" r="3" fill="#7B9E7E"/>
+
+      <ellipse cx="120" cy="155" rx="50" ry="12" fill="#FFFFFF" stroke="#C73E1D" stroke-width="2"/>
+      <ellipse cx="120" cy="152" rx="42" ry="9" fill="url(#soupGrad)"/>
+      <path d="M105,135 Q108,128 112,132 Q106,138 108,128" stroke="#FFF" stroke-width="2" fill="none" opacity="0.7"/>
+      <path d="M125,130 Q128,123 132,127 Q126,133 128,123" stroke="#FFF" stroke-width="2" fill="none" opacity="0.6"/>
+
+      <path d="M390,138 L385,158 Q385,162 390,162 L405,162 Q410,162 410,158 L405,138 Z" fill="#FFFFFF" opacity="0.9" stroke="#C73E1D" stroke-width="1.5"/>
+      <path d="M388,140 L387,158 L408,158 L407,140 Z" fill="#F4A847" opacity="0.7"/>
+      <line x1="397" y1="162" x2="397" y2="170" stroke="#C73E1D" stroke-width="1.5"/>
+      <ellipse cx="397" cy="172" rx="10" ry="2" fill="#FFFFFF" stroke="#C73E1D" stroke-width="1.5"/>
+
+      <ellipse cx="430" cy="158" rx="22" ry="8" fill="#E27D43" stroke="#8B2914" stroke-width="1.5"/>
+      <line x1="418" y1="155" x2="442" y2="155" stroke="#8B2914" stroke-width="1" opacity="0.5"/>
+
+      <ellipse cx="65" cy="148" rx="32" ry="9" fill="#FFFFFF" stroke="#7B9E7E" stroke-width="1.5"/>
+      <circle cx="55" cy="146" r="3" fill="#C73E1D"/>
+      <circle cx="65" cy="145" r="3" fill="#FAF1DD"/>
+      <circle cx="75" cy="146" r="3" fill="#7B9E7E"/>
+      <circle cx="60" cy="148" r="2" fill="#7B9E7E"/>
+      <circle cx="72" cy="148" r="2" fill="#C73E1D"/>
+
+      <line x1="180" y1="145" x2="180" y2="170" stroke="#999" stroke-width="2"/>
+      <rect x="178" y="142" width="4" height="6" fill="#999"/>
+      <line x1="320" y1="145" x2="320" y2="170" stroke="#999" stroke-width="2"/>
+      <path d="M317,142 L317,150 M320,142 L320,150 M323,142 L323,150" stroke="#999" stroke-width="1.5"/>
+
+      <text x="250" y="50" font-family="Georgia" font-size="14" fill="#C73E1D" text-anchor="middle" font-style="italic">Добър апетит!</text>
+      <text x="250" y="68" font-family="Georgia" font-size="11" fill="#E27D43" text-anchor="middle" letter-spacing="3">~ ✦ ~</text>
+    </svg>
+  </div>
+</header>
+
+<div class="container">
+
+  <div class="alisa-card reveal">
+    <div class="alisa-eyebrow">★ За Алиса ★</div>
+    <p class="alisa-text">Това меню е написано специално за теб. Прочети го преди обяд — даже да хапваш нещо съвсем обикновено, ще ти се струва, че е <strong>малък празник</strong>.</p>
+  </div>
+
+  <div class="warning reveal">
+    <div class="warning-title">⚠️ Предупреждение ⚠️</div>
+    <h2>Тази страница може да причини:</h2>
+    <ul>
+      <li>Силен и неочакван прилив на глад</li>
+      <li>Слюнка по краищата на устата (изтрий, симпатично е)</li>
+      <li>Внезапно желание за резервация на маса</li>
+      <li>Подсъзнателно мляскане при четене на думата „кюфте"</li>
+      <li>Неустоимо желание да пиеш ракия в 14:00 ч.</li>
+      <li>Любов към България (необратимо)</li>
+    </ul>
+    <div class="warning-foot">~ Тествано върху доброволци · резултатите гарантирани ~</div>
+  </div>
+
+  <nav class="menu-nav reveal">
+    <a class="menu-tab" href="#аперитив"><span class="tab-icon">🥃</span>Аперитив</a>
+    <a class="menu-tab" href="#чорба"><span class="tab-icon">🍲</span>Супата</a>
+    <a class="menu-tab" href="#салата"><span class="tab-icon">🥗</span>Салата</a>
+    <a class="menu-tab" href="#основно"><span class="tab-icon">🍖</span>Основно</a>
+    <a class="menu-tab" href="#десерт"><span class="tab-icon">🍯</span>Десерт</a>
+    <a class="menu-tab" href="#къде"><span class="tab-icon">🏛️</span>Къде</a>
+  </nav>
+
+  <!-- АПЕРИТИВ -->
+  <section id="аперитив" class="reveal">
+    <div class="section-num">Първо · Аперитив</div>
+    <h2>Малко <em>мезе</em>, още по-малко <em>ракия</em></h2>
+    <p class="section-sub">Защото българският обяд не започва с ядене. Започва с разговор. А разговорът се движи по-добре с малка чашка пред себе си.</p>
+
+    <div class="aperitif">
+      <div class="aperitif-emoji">🥃</div>
+      <h3 class="aperitif-title">Гроздова или сливова</h3>
+      <p class="aperitif-desc">Чашка чисто прозрачна ракия (50 ml, не повече) — студена като планински извор, силна като характера на търновския дядо. Пийва се на малки глътки. <strong>Никога</strong> не я смесвай с лед — обижда се.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Шарена сол с домат и сирене <em>· шопско мезе</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Парче <strong>зрял домат</strong>, още топъл от слънцето, кубче <strong>бяло сирене</strong> в саламура, малко <strong>зелена чушка</strong> и щипка „шарена сол" — смес от чубрица, сол и сминдух. Това е три минути на масата и осемдесет години традиция в чинията.</p>
+      <div class="dish-tip"><strong>Малък трик:</strong> натрий сиренето с шарена сол. Ще разбереш защо българите се връщат от чужбина.</div>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Пържени чушки в кисело мляко <em>· люто-кисело</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Зелени чушки, пържени до <strong>златисто-черни мехури</strong>, още цвъркащи. Поливат се със студено кисело мляко с чесън. Контрастът между горещото масло и студения йогурт е <strong>малко чудо</strong> — сладко, кисело, тлъсто, свежо. Всичко наведнъж.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Лютеница с домашен хляб <em>· класика</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Гъст, тъмночервен крем от <strong>печени чушки, домати и патладжан</strong>. Намазан върху препечена филия — превръща обикновено парче хляб в нещо, което не искаш да свършва.</p>
+    </div>
+  </section>
+
+  <div class="ornament"></div>
+
+  <!-- ЧОРБА -->
+  <section id="чорба" class="reveal">
+    <div class="section-num">Второ · Супата</div>
+    <h2>Топла <em>чорба</em>, която връща душата</h2>
+    <p class="section-sub">В Великотърновско готвят кокоша чорба по поне десет различни начина. Имат дори фестивал, посветен на нея в село Козаревец. Ето какво те чака:</p>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Кокоша чорба <em>· гордостта на региона</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">От прясна селска кокошка — варена бавно, докато месото пада от костта. Бистър <strong>златист бульон</strong>, в който плуват ситно нарязани моркови, целина, парчета домашна юфка. Поднася се с лимон и щипка червен пипер отгоре. <strong>Това е сурогатна прегръдка</strong>, налята в купа. Не отказвай.</p>
+      <div class="dish-tip"><strong>Местен трик:</strong> към края на яденето добави капка винен оцет в супата. Открива се нов вкус.</div>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Боб чорба <em>· сама се яде</em></h3>
+        <span class="dish-stars">★★★★☆</span>
+      </div>
+      <p class="dish-desc">Бял боб от Смилян, варен с лук, чушки, домат и <strong>облак чубрица</strong>. Гъста, мазна по правилния начин, ароматна на дим. Тук в Търново понякога я подправят с малко чушлета — за да се събудиш.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Таратор <em>· студен, лятото е тук</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Ако обядът ти е през лято — поръчай таратор. Студено <strong>кисело мляко</strong>, разбито с вода, ситно нарязани <strong>пресни краставици</strong>, копър, чесън, орехи и капка слънчогледово олио. Идва с лед. Първата лъжица е като скок в басейн.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Шкембе чорба <em>· не се страхувай</em></h3>
+        <span class="dish-stars">★★★☆☆</span>
+      </div>
+      <p class="dish-desc">Легендарната супа от агнешки шкембе. Бяла, гъста, с чесън и винен оцет. <strong>Не е за всеки</strong> — но ако не я опиташ, никога няма да знаеш на чия страна си. В „Каминката" и „Тихият кът" я правят майсторски.</p>
+      <div class="dish-tip"><strong>Алисче:</strong> ако не ти се рискува — пропусни. Ако обичаш приключения — поръчай малка купичка и реши сама.</div>
+    </div>
+  </section>
+
+  <div class="ornament"></div>
+
+  <!-- САЛАТА -->
+  <section id="салата" class="reveal">
+    <div class="section-num">Трето · Свежо</div>
+    <h2>Една <em>салата</em>, която е национален химн</h2>
+    <p class="section-sub">Българските салати са почти ястие. И едно от тях е така известно, че държавата му дължи поне една статуя.</p>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Шопска салата <em>· флагът в чиния</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Едро нарязани <strong>домати от Джулюница</strong> (или поне се надявай), <strong>краставици</strong>, лук, печена чушка, маслина в средата. Отгоре — снежна планина <strong>настъргано бяло сирене</strong>. Полива се с олио и оцет. Това са цветовете на флага в чиния. И вкусът на лятото в България.</p>
+      <div class="dish-tip"><strong>Любопитно:</strong> въпреки името, шопската салата всъщност е изобретена едва през 50-те години на ХХ век — но вече сме се сдобрили с този факт.</div>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Овчарска салата <em>· шопска +++</em></h3>
+        <span class="dish-stars">★★★★☆</span>
+      </div>
+      <p class="dish-desc">Като шопска, но „съблечена" с допълнителни неща: <strong>яйце, шунка, кашкавал, гъбки, чушки</strong>. По-цялостно ядене. Поръчай я ако си много гладна и нямаш търпение за основно.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Печена чушка с орехи <em>· димно-сладко</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Печена червена чушка, обелена внимателно, поляна с зехтин и оцет, поръсена с <strong>счукани орехи и чесън</strong>. Звучи скромно. На вкус е <em>димно-сладко-тлъсто</em>. Ще си облизваш чинията. Ние не съдим.</p>
+    </div>
+  </section>
+
+  <div class="bread-note reveal">
+    <span class="bread-emoji">🍞</span>
+    <h3 class="bread-title">P.S. за хляба</h3>
+    <p class="bread-text">На всяка българска маса има пресен хляб. Не се поръчва — просто идва. Той е <strong>тих, но задължителен</strong> участник в обяда. Бели филии, понякога препечени, понякога с щипка зехтин и сол. Не пропускай да си топнеш в соса на основното — това е почти ритуал.</p>
+  </div>
+
+  <div class="ornament"></div>
+
+  <!-- ОСНОВНО -->
+  <section id="основно" class="reveal">
+    <div class="section-num">Четвърто · Сериозно</div>
+    <h2>Главното <em>събитие</em></h2>
+    <p class="section-sub">Тук вече се хваща сериозно. Ето какво ще стопли сърцето ти.</p>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Кебапчета и кюфтета на скара <em>· безсмъртна класика</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Кюфтета — <strong>сочни, ръчно мачкани</strong>, с лук, чубрица и тайнствена подправка, която всеки готвач отрича да слага. Кебапчета — продълговати, <strong>цвъркат на скарата</strong>, ароматни на дим. Пристигат на дървена дъска с пържени картофи, лютеница, малка купичка кисело мляко. <strong>Срежи едно и виж как излъчва пара</strong> — това е истината за хубавото месо.</p>
+      <div class="dish-tip"><strong>Поръчвай:</strong> две кебапчета + едно кюфте. Не три кебапчета. Винаги съчетавай. Иначе пропускаш половината удоволствие.</div>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Гювеч по търновски <em>· в глинено гърне</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Малко глинено гърне, носи се <strong>още цвъркащо от фурната</strong>. Вътре — свинско или телешко на парчета, картофи, чушки, домати, лук, гъби, понякога яйце отгоре. Всичко се е сготвило бавно в собствения си сос. Когато махнеш капака, парà и аромат завладяват цялата маса. Останалите гости в ресторанта <strong>ще ти завидят</strong>. Нормално е.</p>
+      <div class="dish-tip"><strong>Внимание:</strong> гърнето е горещо. Не го хвани с ръка. Българската история е пълна с тъжни истории на изгорени туристи.</div>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Сарми с лозов лист <em>· увити като подаръци</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Малки зелени пакетчета — <strong>лозов лист</strong>, в който е увит ориз с кайма, лук, мента, чубрица. Варят се бавно в свой собствен бульон. Поднасят се с <strong>купа гъсто кисело мляко</strong>. Захапваш — листът е леко киселичък, пълнежът е ароматен, киселото мляко всичко довежда до перфектен баланс.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Кавърма <em>· месна изненада в гърненце</em></h3>
+        <span class="dish-stars">★★★★☆</span>
+      </div>
+      <p class="dish-desc">Свинско, задушено в собствената си мазнина с <strong>лук, чушки, домати и бахар</strong>. Тъмно, гъсто, ароматно. Поднася се във <strong>малко глинено гювече</strong> с яйце, разбито отгоре. Захапваш, и тогава разбираш защо някои пълнят буркани с нея за зимата.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Печено агнешко с ориз <em>· великотърновски специалитет</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Тук в Търновско го пълнят <strong>с ориз, дреболии и зелен лук</strong>, и го завиват в листа от репей, за да не изгори в пещта. Месото се топи в устата, оризът е попил всичкия аромат. Това е празнична храна — но в добрите механи го готвят и за обикновени неделни обяди. Имаш късмет, ако го намериш в менюто.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Мусака <em>· българска, не гръцка</em></h3>
+        <span class="dish-stars">★★★★☆</span>
+      </div>
+      <p class="dish-desc">Слоеве <strong>картоф, кайма, лук, домат</strong> — отгоре заливка от <strong>яйце и кисело мляко</strong>, която се запича до златистокафяво. Срязваш парче, парà пирска, отдолу мирише на <strong>печено месо и подправки</strong>. Любимо ястие на цяло поколение баби. Не може да сбъркаш.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Спаначени кюфтенца с кисело мляко <em>· зелено и мило</em></h3>
+        <span class="dish-stars">★★★★☆</span>
+      </div>
+      <p class="dish-desc">Специалитет на Бирария Камбаната, с високи оценки. Малки <strong>зелени топчета</strong> — спанак, ориз, билки. Пържени до хрупкаво отвън, меки и ароматни отвътре. Добра алтернатива, ако ти се иска нещо без месо. Възхитително.</p>
+    </div>
+  </section>
+
+  <div class="ornament"></div>
+
+  <!-- ДЕСЕРТ -->
+  <section id="десерт" class="reveal">
+    <div class="section-num">Пето · Сладко</div>
+    <h2>За да <em>не казваш</em>, че си наяла</h2>
+    <p class="section-sub">Място за десерт винаги има. Това е научен факт. (Стомахът има специален „десертен джоб". Питай всеки българин.)</p>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Баклава с орехи и сироп <em>· златна и опасна</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Тънки като листа от книга кори, наслоени с <strong>орехи и канела</strong>, печени до <strong>тъмнокехлибарено</strong>, после поляни с горещ <strong>сладък сироп с лимон</strong>. Хрупкат, лепкат, сладки до сълзи. Едно парче е по-малко от необходимото. Две — точно колкото трябва.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Тиквеник <em>· есен в баница</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Усукан рулон от <strong>фини точени кори</strong>, пълни с настъргана <strong>сладка тиква, орехи и канела</strong>. Печен до светлозлатно. Поднася се с <strong>пудра захар отгоре</strong>. Това е есента, преведена на сладкарски език.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Мляко с ориз <em>· бабино успокоение</em></h3>
+        <span class="dish-stars">★★★★☆</span>
+      </div>
+      <p class="dish-desc">Бавно варен <strong>ориз в прясно мляко</strong>, с малко захар и ванилия. Поднася се <strong>топъл</strong>, поръсен с канела. Звучи семпло, на вкус е като прегръдка от любимата ти баба, която точно знае какво ти трябва.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Мекици с локум и пудра захар <em>· палачинки на стероиди</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Кръгчета мек хляб, пържени в горещо олио до <strong>хрупкави балончета</strong>. Идват <strong>още димящи</strong>, поръсени щедро с <strong>пудра захар</strong>, понякога с парче локум вътре, или мед, или сладко. Хапваш една — и двете ти ръце са в захар. Не мие се. Облизва се.</p>
+    </div>
+
+    <div class="dish">
+      <div class="dish-header">
+        <h3 class="dish-name">Кафе и локум <em>· финал на цялото нещо</em></h3>
+        <span class="dish-stars">★★★★★</span>
+      </div>
+      <p class="dish-desc">Малка чашка <strong>горчиво кафе</strong> и до нея — <strong>розов или лимонов локум</strong>, лепкав и ароматен. Седиш. Не бързаш. Гледаш Янтра. Усмихваш се без причина. Това е краят на обяда. И началото на следобедната дрямка.</p>
+    </div>
+  </section>
+
+  <div class="ornament"></div>
+
+  <!-- РЕСТОРАНТИ -->
+  <section id="къде" class="reveal">
+    <div class="section-num">Шесто · Местата</div>
+    <h2>Къде да <em>отидеш</em></h2>
+    <p class="section-sub">Тук са механите, които местните защитават с религиозен плам, и местата, в които туристът няма как да сбърка.</p>
+
+    <div class="resto">
+      <span class="resto-rank">★ Топ класика</span>
+      <h3 class="resto-name">Щастливеца <em>· Shtastliveca</em></h3>
+      <div class="resto-meta">📍 ул. Стефан Стамболов 79 · стара чест на града</div>
+      <p class="resto-desc">Иконичен ресторант с гледка към Янтра. Българска кухня в най-добрия си вариант — поднесена красиво, в обстановка с дух от 30-те години на ХХ век. Препоръчват се <strong>кюфтенцата с картофи</strong> и <strong>печеното агнешко</strong>. Ако ще е едно ядене — нека е тук.</p>
+    </div>
+
+    <div class="resto">
+      <span class="resto-rank">★ Историческа</span>
+      <h3 class="resto-name">Ресторант „Хан Хаджи Николи"</h3>
+      <div class="resto-meta">📍 в самия хан · Самоводска чаршия</div>
+      <p class="resto-desc">Ресторант в архитектурен паметник от 1858 г. Каменни стени, дървени греди, тиха светлина. Ястията са на ниво — традиционна и съвременна българска кухня. Тук е <strong>романтично</strong> и едновременно историческо. Иди преди залез.</p>
+    </div>
+
+    <div class="resto">
+      <span class="resto-rank">★ Местните идват</span>
+      <h3 class="resto-name">Механа Хъшове</h3>
+      <div class="resto-meta">📍 центъра · 150 места, 3 нива, жива музика вечер</div>
+      <p class="resto-desc">Най-колоритната механа в града. Богата колекция от вина и ракии, истинска национална кухня, голяма селекция от обедни ястия. Тук вечер има жива музика — но за обяд е по-тихо и можеш да чуеш как звъни вилицата ти в чинията.</p>
+    </div>
+
+    <div class="resto">
+      <span class="resto-rank">★ Битова</span>
+      <h3 class="resto-name">Старата механа</h3>
+      <div class="resto-meta">📍 ул. Колю Фичето 2 · най-старата в града</div>
+      <p class="resto-desc">Дървени декорации, носии по стените, гледка към Янтра от закритата тераса. Атмосфера, която мирише на 1900 година. Менюто е класика — нищо изненадващо, всичко познато и вкусно.</p>
+    </div>
+
+    <div class="resto">
+      <span class="resto-rank">★ Тихо и любимо</span>
+      <h3 class="resto-name">Механа Тихият кът</h3>
+      <div class="resto-meta">📍 в началото на ул. Гурко · между стария и новия град</div>
+      <p class="resto-desc">Традиционна механа с над 50-годишна история. <strong>Без театрален туристически блясък</strong>, само добра българска кухня. Прочута със шкембе чорбата си. Забавни надписи по стените, типа „Дори лудите бягат от пияните".</p>
+    </div>
+
+    <div class="resto">
+      <span class="resto-rank">★ Бюджетно и обедно</span>
+      <h3 class="resto-name">Механа Петлето</h3>
+      <div class="resto-meta">📍 в града · щедро обедно меню</div>
+      <p class="resto-desc">Известна с разнообразното си обедно меню на достъпни цени. Битова обстановка, под асмата лятото, добро обслужване, бързо. Не най-фотогеничното място, но <strong>много вкусно</strong> и автентично.</p>
+    </div>
+
+    <div class="resto">
+      <span class="resto-rank">★ Възрожденска</span>
+      <h3 class="resto-name">Механа Хаджи Минчо</h3>
+      <div class="resto-meta">📍 ул. Кольо Гайтанджията 3</div>
+      <p class="resto-desc">Една от най-старите механи в града, с типично битов интериор и традиционни български ястия. Атмосферата е като на пътуване в XIX век — само че с топла храна и студена бира.</p>
+    </div>
+  </section>
+
+  <div class="symptoms reveal">
+    <div class="symptoms-title">🩺 Симптоми на правилен глад</div>
+    <ul class="symptoms-list">
+      <li>Стомахът ти издава звуци, които напомнят на далечен гръм</li>
+      <li>Започваш да четеш менюто като поезия</li>
+      <li>Думи като „гювеч" и „кавърма" звучат като имена на красиви съзвездия</li>
+      <li>Поглеждаш съседната маса и завиждаш на кюфтето им</li>
+      <li>Ракията на масата ти изведнъж изглежда логична</li>
+      <li>Оставаш да си миеш ръцете преди обяда — но всъщност отиваш да понадзърнеш в кухнята</li>
+      <li>Първата хапка е тиха. След нея започваш да говориш по-малко.</li>
+    </ul>
+  </div>
+
+  <div class="blessing reveal">
+    <div class="blessing-eyebrow">★ За Алиса · накрая ★</div>
+    <div class="blessing-heart">💛</div>
+    <h2 class="blessing-title">Алисче, обещай ми <em>едно нещо</em></h2>
+    <p class="blessing-text">Каквото и да хапваш на обяд днес — даже да не е нищо от това меню, даже да е сандвич с шунка или нещо съвсем обикновено — <strong>хапни го с кеф</strong>. Това е тайната съставка на всичко вкусно. Ястията не стават по-вкусни от подправки, а от това с какво настроение ги ядеш. И помни: даже ако днешният обяд не е приключение — утре винаги може да бъде. А Велико Търново те чака с тиган в ръка.</p>
+
+    <button class="order-btn" id="orderBtn">🍽️ ОБЕЩАВАМ! 🍽️</button>
+    <div class="order-msg" id="orderMsg"></div>
+  </div>
+
+  <div class="footer-note">
+    ~ направено със сърце · от Ал, за Алиса · ✦ ~<br>
+    приятен апетит, любима моя
+  </div>
+
+</div>
+
+<script>
+  // Reveal анимации
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) entry.target.classList.add('in');
+    });
+  }, { threshold: 0.08 });
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  // Хунгер метър
+  const fill = document.getElementById('hungerFill');
+  const label = document.getElementById('hungerLabel');
+  const phases = [
+    { min: 0,  text: '\uD83C\uDF7D\uFE0F глад: 0%' },
+    { min: 10, text: '\uD83C\uDF7D\uFE0F глад: събужда се...' },
+    { min: 25, text: '\uD83C\uDF5E 25% \u00B7 стомахът бъбри' },
+    { min: 50, text: '\uD83C\uDF5B 50% \u00B7 мислиш за кюфте' },
+    { min: 75, text: '\uD83C\uDF56 75% \u00B7 опасно вкусно' },
+    { min: 90, text: '\uD83D\uDD25 90% \u00B7 СПЕШНО!' },
+    { min: 99, text: '\uD83C\uDF7D\uFE0F 100% \u00B7 НА МАСАТА!' }
+  ];
+
+  function updateHunger() {
+    const h = document.documentElement;
+    const scrolled = h.scrollTop || document.body.scrollTop;
+    const max = h.scrollHeight - h.clientHeight;
+    const pct = max > 0 ? Math.min(100, (scrolled / max) * 100) : 0;
+    fill.style.width = pct + '%';
+    let active = phases[0];
+    for (const p of phases) {
+      if (pct >= p.min) active = p;
+    }
+    label.textContent = active.text;
+  }
+  window.addEventListener('scroll', updateHunger, { passive: true });
+  window.addEventListener('resize', updateHunger);
+  updateHunger();
+
+  // Бутон обещание - използваме обикновени кавички, без типографски
+  const orderBtn = document.getElementById('orderBtn');
+  const orderMsg = document.getElementById('orderMsg');
+  const promises = [
+    'Добър апетит, любима моя! \uD83D\uDC9B',
+    'Хапвай с кеф - всичко ще е вкусно!',
+    'Обещанието е прието. Сега - на масата!',
+    'Браво! Чакам да чуя как ти е минал обядът.',
+    'Ти си най-сладката. Хапни и за двама ни.'
+  ];
+  let idx = 0;
+  orderBtn.addEventListener('click', () => {
+    orderMsg.style.opacity = '0';
+    setTimeout(() => {
+      orderMsg.textContent = promises[idx % promises.length];
+      orderMsg.style.opacity = '1';
+      idx++;
+    }, 200);
+  });
+</script>
+
+</body>
+</html>
